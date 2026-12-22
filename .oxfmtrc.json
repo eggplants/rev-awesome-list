@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  // Same style as drdb
+  "arrowParens": "avoid",
+  "bracketSameLine": true,
+  "bracketSpacing": true,
+  "endOfLine": "lf",
+  "ignorePatterns": ["bun.lock", "dist/**", ".astro/**", ".data/**", "public/data/**"],
+  "insertFinalNewline": true,
+  "jsxSingleQuote": false,
+  "objectWrap": "preserve",
+  "printWidth": 100,
+  "semi": false,
+  "singleQuote": true,
+  "sortImports": {
+    "newlinesBetween": false
+  },
+  "sortPackageJson": true,
+  // Formats .astro files through prettier-plugin-astro, which needs @astrojs/compiler-rs
+  "astro": true,
+  "tabWidth": 2,
+  "trailingComma": "all",
+  "useTabs": false
+}

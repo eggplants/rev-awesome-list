@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro'
+
+const EXAMPLES = ['BurntSushi/ripgrep', 'https://www.sqlite.org/', 'docs.rs', 'neovim plugin']
+---
+
+<Base>
+  <search>
+    <form id="search-form" action="" method="get">
+      <label for="q">A repository, an address or a name</label>
+      <div class="field">
+        <input
+          type="search"
+          id="q"
+          name="q"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-describedby="hint"
+        />
+        <button type="submit">Search lists</button>
+      </div>
+      <p id="hint" class="muted">
+        <code>owner/repository</code> and addresses find the lists that link to exactly that. Words
+        find what the lists link to by its name and address.
+      </p>
+    </form>
+  </search>
+  <p class="examples muted">
+    Try{' '}
+    {EXAMPLES.map((example, i) => (
+      <>
+        {i > 0 && ', '}
+        <a href={`?q=${encodeURIComponent(example)}`}>{example}</a>
+      </>
+    ))}
+  </p>
+  <noscript>
+    <p>The search runs in the browser and needs JavaScript.</p>
+  </noscript>
+
+  <p id="status" role="status"></p>
+  <ol id="results" class="results"></ol>
+  <button type="button" id="more" hidden>
+    Show more items
+  </button>
+
+  <p id="stats" slot="footer"></p>
+</Base>
+
+<script>
+  import { start } from '../client/app'
+
+  start()
+</script>

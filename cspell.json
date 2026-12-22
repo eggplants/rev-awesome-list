@@ -1,0 +1,28 @@
+{
+  "language": "en_US",
+  "words": [
+    "astrojs",
+    "burntsushi",
+    "cooldown",
+    "egpl",
+    "ghalint",
+    "jsonl",
+    "knip",
+    "NFKC",
+    "oxfmt",
+    "oxlint",
+    "pinact",
+    "ripgrep",
+    "setext",
+    "sindresorhus",
+    "tsgolint",
+    "typegen"
+  ],
+  "dictionaries": ["companies", "css", "html", "markdown", "misc", "npm", "softwareTerms"],
+  "ignorePaths": [".gitignore", "cspell.json", "bun.lock", "tests/**", "*.astro"],
+  "ignoreRegExpList": ["[\\u3000-\\u9fff\\uff00-\\uffef]+"],
+  "features": {
+    "weighted-suggestions": true
+  },
+  "useGitignore": true
+}

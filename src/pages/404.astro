@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro'
+
+const home = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`
+---
+
+<Base title="Page not found">
+  <section class="not-found">
+    <h1>Page not found</h1>
+    <p>
+      <a href={home}>Search the awesome lists</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .not-found {
+    padding-block: 3rem;
+    text-align: center;
+  }
+</style>

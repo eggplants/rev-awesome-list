@@ -1,0 +1,92 @@
+[settings]
+minimum_release_age = "7d"
+
+[tools]
+bun = "1.4"
+ghalint = "latest"
+node = "24"
+pinact = "latest"
+
+[env]
+CLAUDECODE = "1"
+
+[tasks.install]
+description = "Install dependencies"
+run = [
+  "bun install --frozen-lockfile",
+  "mise generate git-pre-commit -w",
+  "gh extension install babarot/gh-infra",
+]
+
+[tasks.typegen]
+description = "Generate Astro's types"
+run = "bun run typegen"
+
+[tasks.dev]
+description = "Run the dev server, which serves the index in public/data"
+run = "bun run dev"
+
+[tasks.build]
+description = "Build the site into dist, with the index in public/data if there is one"
+run = "bun run build"
+
+[tasks.preview]
+description = "Serve dist as GitHub Pages would"
+run = "bun run preview"
+
+[tasks.test]
+description = "Run the tests"
+run = "bun test"
+
+[tasks.fmt]
+description = "Format"
+run = "bun run fmt"
+
+[tasks."fmt:check"]
+description = "Check formatting"
+run = "bun run fmt:check"
+
+[tasks.lint]
+description = "Lint, with type-aware rules"
+depends = ["typegen"]
+run = "bun run lint"
+
+[tasks.check]
+description = "Type check, .astro files included"
+depends = ["typegen"]
+run = "bun run check"
+
+[tasks.knip]
+description = "Find unused files, exports and dependencies"
+run = "bun run knip"
+
+[tasks.ghalint]
+description = "Lint the GitHub Actions workflows"
+run = "ghalint run"
+
+[tasks.pin]
+description = "Pin GitHub Actions to commit SHAs"
+run = "pinact run -u --min-age 7"
+
+[tasks.pre-commit]
+description = "Format, then run every check"
+depends = ["fmt", "lint", "check", "knip", "ghalint", "test"]
+
+[tasks.ci]
+description = "Run every check without changing files"
+depends = ["fmt:check", "lint", "check", "knip", "ghalint", "test", "build"]
+
+[tasks."data:crawl"]
+description = "Download the awesome lists and their READMEs from GitHub into .data"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+# GitHub Actions passes its token; elsewhere, the one gh is logged in with
+GITHUB_TOKEN="${GITHUB_TOKEN:-$(gh auth token)}" bun scripts/crawl.ts "$@"
+'''
+
+[tasks."data:build"]
+description = "Build the search index in public/data from the crawled READMEs"
+sources = ["scripts/build-index.ts", "scripts/lib/*.ts", "src/lib/*.ts", ".data/crawl.jsonl"]
+outputs = ["public/data/meta.json"]
+run = "bun scripts/build-index.ts"
