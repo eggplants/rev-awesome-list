@@ -65,7 +65,7 @@ gh api -X POST repos/{owner}/{repo}/pages -f build_type=workflow
 
 A push to `master` then crawls and deploys, and so does every night. The site is built for the address GitHub Pages gives the repository, custom domains included.
 
-GitHub stops the nightly run of a repository in which nothing has happened for 60 days. Merging Dependabot's monthly pull requests keeps it going.
+GitHub stops the nightly run of a repository in which nothing has happened for 60 days. Merging Renovate's monthly pull requests keeps it going.
 
 ## License
 

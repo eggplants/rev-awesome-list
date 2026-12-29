@@ -65,7 +65,7 @@ gh api -X POST repos/{owner}/{repo}/pages -f build_type=workflow
 
 以後は `master` への push のたびと毎晩、クロールしてデプロイします。サイトは、GitHub Pages がそのリポジトリに割り当てた URL（独自ドメインを含む）に合わせてビルドされます。
 
-60 日間何も動きのないリポジトリでは、GitHub が定期実行を止めます。Dependabot が毎月出すプルリクエストをマージしていれば止まりません。
+60 日間何も動きのないリポジトリでは、GitHub が定期実行を止めます。Renovate が毎月出すプルリクエストをマージしていれば止まりません。
 
 ## ライセンス
 
