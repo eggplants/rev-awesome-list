@@ -53,4 +53,4 @@ Build and search share `url.ts` and `tokens.ts`: a query must be turned into key
 
 `.github/workflows/ci.yml` runs the checks, then, on the default branch of `vars.DEPLOY_REPOSITORY`, crawls, builds and deploys: after a push, every night, and when started by hand. A crawl makes about 350 requests; the token of GitHub Actions is allowed 1,000 an hour.
 
-Run `mise run ghalint` after changing `.github/workflows`: it enforces job-level permissions, `timeout-minutes` and `persist-credentials: false`. Pin actions with `mise run pin`.
+Run `mise run ghalint` after changing `.github/workflows`: it enforces job-level permissions, `timeout-minutes` and `persist-credentials: false`. Pin actions with `pinact run -u --min-age 7`.
