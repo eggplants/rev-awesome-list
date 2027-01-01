@@ -1,0 +1,6 @@
+// What `check` reads. `lint` reads tsconfig.json, where a content mapper would
+// stop it: oxlint cannot run one yet (https://github.com/oxc-project/oxc/issues/30721).
+{
+  "extends": "./tsconfig.json",
+  "contentMappers": [{ "package": "@astrojs/ts-content-mapper", "extensions": [".astro"] }]
+}
