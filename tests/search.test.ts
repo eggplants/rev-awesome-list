@@ -211,14 +211,13 @@ test('a file that is gone fails the search, and is asked for again by the next',
   const lists = flaky.get('test/lists.json') ?? ''
   flaky.delete('test/lists.json')
   const opened = await SearchIndex.open(loaderOf(flaky))
-  expect(opened.search('ripgrep')).rejects.toThrow('404')
-  await Promise.resolve()
+  await expect(opened.search('ripgrep')).rejects.toThrow('404')
   flaky.set('test/lists.json', lists)
   expect((await opened.search('ripgrep')).total).toBe(3)
 })
 
-test('an index of another version is refused', () => {
+test('an index of another version is refused', async () => {
   const other = new Map(buildFiles())
   other.set('meta.json', JSON.stringify({ ...index.meta, version: 0 }))
-  expect(SearchIndex.open(loaderOf(other))).rejects.toThrow('version')
+  await expect(SearchIndex.open(loaderOf(other))).rejects.toThrow('version')
 })
